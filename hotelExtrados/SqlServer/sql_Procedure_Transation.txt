@@ -3,7 +3,6 @@ GO
 
 
 BEGIN TRANSACTION
-        --INSERT INTO booking_client (dni_Client, name_Client, surname_Client, email_Client) VALUES (40598221, 'ivan', 'romero', 'romeroalan71@gmail.com')
         INSERT INTO booking_room (id_Booking_Room, id_Booking_Client) VALUES (1, 2)
 		INSERT INTO book_details (id_book_Booking, status_Room, since_Date, until_Date) VALUES (1, 'ocupado', GETDATE(), '2022-12-31 23:59:59');
     COMMIT TRANSACTION
