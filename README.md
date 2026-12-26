@@ -2,7 +2,7 @@
 
 Aplicación de consola en C# para gestionar reservas de un hotel: login con roles, alta de clientes, consulta de habitaciones y registro de reservas sobre SQL Server.
 
-Fue el trabajo final de la etapa de objetos de una capacitación, hecho en enero de 2023. Es un **proyecto de aprendizaje y quedó incompleto**: la sección [Estado del proyecto](#estado-del-proyecto) detalla qué falta.
+Fue el trabajo final de la etapa de objetos de una capacitación, hecho en enero de 2023 y corregido en diciembre de 2026. Es un **proyecto de aprendizaje y quedó incompleto**: la sección [Estado del proyecto](#estado-del-proyecto) detalla qué falta.
 
 ## Funciones por rol
 
@@ -61,14 +61,12 @@ hotelExtrados/
 | `showListRoom` | Lista habitaciones y características | `sql_Procedure_ShowListRoom.txt` |
 | `showListRoomStatus` | Lista habitaciones, precio y estado | `sql_Procedure_ShowListStatusRoom.txt` |
 | `newClient_booking_Client` | Crea un cliente | `sql_Procedure_NewClient.txt` |
-| `newBook` | Crea la reserva | **No está en el repositorio** |
-| `newBookDetails` | Guarda las fechas de la reserva | **No está en el repositorio** |
+| `newBook` | Crea la reserva | `sql_Procedure_NewBook.txt` |
+| `newBookDetails` | Guarda las fechas de la reserva | `sql_Procedure_NewBookDetails.txt` |
 
 El login, la búsqueda de clientes y habitaciones y el cambio a `Ocupado` usan consultas SQL parametrizadas desde el código.
 
 ## Cómo correrlo
-
-> Con los scripts del repositorio se pueden crear las tablas, los datos de prueba y cuatro de los seis procedimientos. Para usar la aplicación de punta a punta hay que resolver además lo que figura en [Estado del proyecto](#estado-del-proyecto).
 
 ### Requisitos
 
@@ -91,8 +89,10 @@ Ejecutar los archivos de `hotelExtrados/SqlServer/` en este orden:
 4. `sql_InsertRoom_RoomStatus.txt`
 5. `sql_Procedure_NewClient.txt`
 6. `sql_Procedure_ShowListStatusRoom.txt`
-7. `sql_Procedure_Register.txt` (cambiar antes `ALTER PROCEDURE` por `CREATE PROCEDURE`)
-8. `sql_Procedure_ShowListRoom.txt` (el mismo cambio)
+7. `sql_Procedure_Register.txt`
+8. `sql_Procedure_ShowListRoom.txt` (cambiar antes `ALTER PROCEDURE` por `CREATE PROCEDURE`)
+9. `sql_Procedure_NewBook.txt`
+10. `sql_Procedure_NewBookDetails.txt`
 
 `sql_Procedure_Transation.txt` es un borrador: da error al ejecutarse y la aplicación no lo usa.
 
@@ -110,15 +110,11 @@ Abrir `hotelExtrados.sln` en Visual Studio, restaurar los paquetes NuGet y ejecu
 
 ## Estado del proyecto
 
-Lo que impide usarlo completo con lo que hay en el repositorio:
+El circuito principal funciona: registro, login, alta de cliente y reserva. Limitaciones conocidas:
 
-- Faltan los scripts de `newBook` y `newBookDetails`, así que no se pueden registrar reservas.
-- El registro de usuarios falla: `listUser` tiene una columna `password_User` obligatoria que `newUserRegister` no completa.
-- El menú inicial pasa siempre por el login, incluso al elegir "Register". Con la base vacía no se puede crear el primer usuario desde la aplicación.
-
-Otras limitaciones conocidas:
-
-- El control de acceso no es correcto: con una contraseña equivocada igual se muestra el menú de Admin, que no tiene acciones implementadas.
+- El menú de Admin no tiene acciones implementadas.
+- Cualquiera puede registrarse como Admin.
+- Si se reserva una habitación o un cliente que no existe, la aplicación se cierra con un error.
 - No se valida lo que se ingresa por teclado ni se controla si la habitación ya está ocupada.
 - Las habitaciones no vuelven a `Disponible` al terminar la reserva.
 - En los datos de prueba, las características de las habitaciones 106 en adelante quedaron asignadas a la 105.

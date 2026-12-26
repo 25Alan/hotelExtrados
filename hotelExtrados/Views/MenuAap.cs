@@ -65,7 +65,7 @@ namespace hotelExtrados.Views
             book.Id_Booking_Room = Convert.ToInt32(Console.ReadLine());
             Console.WriteLine("SELECT CLIENT (DNI)");
             book.Id_Booking_Client = Convert.ToInt32(Console.ReadLine());
-            Console.WriteLine("UNTIL DATE (yyyy-mm-dd hh-mm-ss):");
+            Console.WriteLine("UNTIL DATE (yyyy-mm-dd hh:mm:ss):");
             book_details.Until_Date = Convert.ToDateTime(Console.ReadLine());
             book_details.Since_Date = DateTime.Now;
 

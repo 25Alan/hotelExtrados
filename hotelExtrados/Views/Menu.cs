@@ -25,10 +25,15 @@ namespace hotelExtrados.Menu
             option = Console.ReadKey();
 
             if (option.Key == ConsoleKey.NumPad1 || option.Key == ConsoleKey.D1)
-                Console.Clear(); MenuLogin();
-
-            if (option.Key == ConsoleKey.NumPad2 || option.Key == ConsoleKey.D2)
-                Console.Clear(); MenuRegister();
+            {
+                Console.Clear();
+                MenuLogin();
+            }
+            else if (option.Key == ConsoleKey.NumPad2 || option.Key == ConsoleKey.D2)
+            {
+                Console.Clear();
+                MenuRegister();
+            }
         }
 
         public void MenuLogin()
@@ -45,8 +50,18 @@ namespace hotelExtrados.Menu
             Console.WriteLine("ENTER PASSWORD");
             password.Password = Console.ReadLine();
 
-            if (login_register.LoginUser(password, newUser.Name_User) == true && login_register.ValidateRole(newUser.Name_User) == false) { Console.Clear(); menuAap.MenuPrincipalAap(); }
-            else Console.Clear(); menuAdmin.MenuPrincipalAdmin(); 
+            if (!login_register.LoginUser(password, newUser.Name_User))
+            {
+                Console.WriteLine("Invalid username or password. Press any key to continue");
+                Console.ReadKey();
+                Console.Clear();
+                MenuPrincipal();
+                return;
+            }
+
+            Console.Clear();
+            if (login_register.ValidateRole(newUser.Name_User)) menuAdmin.MenuPrincipalAdmin();
+            else menuAap.MenuPrincipalAap();
 
             Console.Read();
             Console.Clear();
@@ -63,8 +78,8 @@ namespace hotelExtrados.Menu
             password.Password = Console.ReadLine();
             Console.WriteLine("SELECT RANGE\n[1] - Aap (Public Attention)\n[2] - Admin (Administrator)");
             option = Console.ReadKey();
-            if (option.Key == ConsoleKey.NumPad1 || option.Key == ConsoleKey.D1)
-                newUser.Status_Aap = true; else newUser.Status_Admin = true;
+            newUser.Status_Aap = option.Key == ConsoleKey.NumPad1 || option.Key == ConsoleKey.D1;
+            newUser.Status_Admin = !newUser.Status_Aap;
 
             login_register.CreateUser(password.Password, newUser);
             Console.Clear();

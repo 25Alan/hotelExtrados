@@ -1,0 +1,18 @@
+use hotelExtrados
+GO
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE PROCEDURE newBookDetails
+    @id_book_Booking int,
+    @since_Date datetime,
+    @until_Date datetime
+AS
+BEGIN
+    INSERT INTO book_details (id_book_Booking, since_Date, until_Date)
+    VALUES (@id_book_Booking, @since_Date, @until_Date);
+END
+GO

@@ -1,0 +1,18 @@
+use hotelExtrados
+GO
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+-- Sin SET NOCOUNT ON: la aplicacion usa la cantidad de filas para confirmar la reserva.
+CREATE PROCEDURE newBook
+    @id_Booking_Room int,
+    @id_Booking_Client int
+AS
+BEGIN
+    INSERT INTO booking_room (id_Booking_Room, id_Booking_Client)
+    VALUES (@id_Booking_Room, @id_Booking_Client);
+END
+GO

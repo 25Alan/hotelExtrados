@@ -26,10 +26,12 @@ namespace hotelExtrados.Services
             connectSql.Open();
                 string sql = @"SELECT hash_Password FROM listUser WHERE name_User = @name_User";
                 var user = connectSql.Query(sql, new { name_User }).FirstOrDefault();
+            connectSql.Close();
+
+            if (user == null) return false;
 
             byte[] hashBytes = (byte[])user.hash_Password;
             SqlBinary hashBinary = new SqlBinary(hashBytes);
-            connectSql.Close();
 
             return VerifyPassword(passwordInput.Password, hashBinary);
         }
