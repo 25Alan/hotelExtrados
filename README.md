@@ -16,7 +16,7 @@ Fue el trabajo final de la etapa de objetos de una capacitación, hecho en enero
 - Listar las habitaciones con sus características: camas, VIP o normal, TV, cochera, desayuno, servicio a la habitación e hidromasaje.
 - Listar las habitaciones con precio por noche y estado.
 - Dar de alta clientes (DNI, nombre, apellido y email).
-- Reservar una habitación para un cliente hasta una fecha. La habitación pasa a estado `Ocupado`.
+- Reservar una habitación para un cliente hasta una fecha. La habitación pasa a estado `Ocupado` y se libera al vencer la reserva, la próxima vez que alguien entra al menú de Aap.
 
 **Admin**
 
@@ -64,7 +64,7 @@ hotelExtrados/
 | `newBook` | Crea la reserva | `sql_Procedure_NewBook.txt` |
 | `newBookDetails` | Guarda las fechas de la reserva | `sql_Procedure_NewBookDetails.txt` |
 
-El login, la búsqueda de clientes y habitaciones y el cambio a `Ocupado` usan consultas SQL parametrizadas desde el código.
+El login, la búsqueda de clientes y habitaciones, y los cambios de estado de las habitaciones usan consultas SQL parametrizadas desde el código.
 
 ## Cómo correrlo
 
@@ -90,7 +90,7 @@ Ejecutar los archivos de `hotelExtrados/SqlServer/` en este orden:
 5. `sql_Procedure_NewClient.txt`
 6. `sql_Procedure_ShowListStatusRoom.txt`
 7. `sql_Procedure_Register.txt`
-8. `sql_Procedure_ShowListRoom.txt` (cambiar antes `ALTER PROCEDURE` por `CREATE PROCEDURE`)
+8. `sql_Procedure_ShowListRoom.txt`
 9. `sql_Procedure_NewBook.txt`
 10. `sql_Procedure_NewBookDetails.txt`
 
@@ -114,9 +114,6 @@ El circuito principal funciona: registro, login, alta de cliente y reserva. Limi
 
 - El menú de Admin no tiene acciones implementadas.
 - Cualquiera puede registrarse como Admin.
-- Si se reserva una habitación o un cliente que no existe, la aplicación se cierra con un error.
-- No se valida lo que se ingresa por teclado ni se controla si la habitación ya está ocupada.
-- Las habitaciones no vuelven a `Disponible` al terminar la reserva.
-- En los datos de prueba, las características de las habitaciones 106 en adelante quedaron asignadas a la 105.
-- `showListRoom` no devuelve la columna de TV, por lo que siempre aparece como `False`.
+- El nombre de usuario puede repetirse y la contraseña se ve al escribirla.
+- Después de cada operación hay que volver a abrir la aplicación.
 - No tiene tests automatizados.

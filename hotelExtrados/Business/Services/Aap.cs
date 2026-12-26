@@ -64,18 +64,27 @@ namespace hotelExtrados.Business.Services
         /// <param name="newClient">Client object and its values</param>
         public void newClient(Client newClient)
         {
-            connectSql.Open();
-            int newCl = connectSql.Execute("newClient_booking_Client", newClient, commandType: CommandType.StoredProcedure);
-
-            Console.WriteLine($"{newCl} new client add");
-            Console.Read();
-            connectSql.Close();
+            try
+            {
+                connectSql.Open();
+                connectSql.Execute("newClient_booking_Client", newClient, commandType: CommandType.StoredProcedure);
+                Console.WriteLine("New client added");
+            }
+            catch (SqlException error)
+            {
+                Console.WriteLine($"Error, could not save the client | {error.Message}");
+            }
+            finally
+            {
+                connectSql.Close();
+            }
         }
 
         /// <summary>
         /// New reservation
         /// </summary>
-        public void newBook(int id_Booking_Room, int id_Booking_Client)
+        /// <returns>True if the reservation was saved</returns>
+        public bool newBook(int id_Booking_Room, int id_Booking_Client)
         {
             try
             {
@@ -85,14 +94,18 @@ namespace hotelExtrados.Business.Services
                 parameters.Add("@id_Booking_Client", id_Booking_Client, DbType.Int32);
                 var confirmBook = connectSql.Execute("newBook", parameters, commandType: CommandType.StoredProcedure);
 
-                Console.WriteLine($"{confirmBook} add");
-                connectSql.Close();
-                if (confirmBook > 0)Console.WriteLine($"{confirmBook} confirmed reservation");
+                if (confirmBook > 0) Console.WriteLine($"{confirmBook} confirmed reservation");
                 else Console.WriteLine("Insert failed");
+                return confirmBook > 0;
             }
             catch (Exception error)
             {
                 Console.WriteLine($"Error, could not save the information | {error.Message}");
+                return false;
+            }
+            finally
+            {
+                connectSql.Close();
             }
         }
 
@@ -116,10 +129,21 @@ namespace hotelExtrados.Business.Services
             connectSql.Close();
         }
 
+        /// <summary>
+        /// Release the rooms whose reservations have already ended
+        /// </summary>
         public void updateStatusRoom()
         {
             connectSql.Open();
-
+            string sql = @"UPDATE room SET status_Room = 'Disponible'
+                           WHERE status_Room = 'Ocupado'
+                           AND EXISTS (SELECT 1 FROM booking_room b
+                                       INNER JOIN book_details d ON d.id_book_Booking = b.id_Booking
+                                       WHERE b.id_Booking_Room = room.id_Room)
+                           AND NOT EXISTS (SELECT 1 FROM booking_room b
+                                           INNER JOIN book_details d ON d.id_book_Booking = b.id_Booking
+                                           WHERE b.id_Booking_Room = room.id_Room AND d.until_Date > @now)";
+            connectSql.Execute(sql, new { now = DateTime.Now });
             connectSql.Close();
         }
 
@@ -134,15 +158,16 @@ namespace hotelExtrados.Business.Services
             return indexClient.Select(x => x.Dni_Client).FirstOrDefault();
         }
 
-        public int selectRoom(int number_Room)
+        /// <returns>The room, or null if it does not exist</returns>
+        public Room selectRoom(int number_Room)
         {
             connectSql.Open();
-                string sql = @"SELECT id_Room from room where number_Room = @number_Room";
+                string sql = @"SELECT id_Room, number_Room, status_Room from room where number_Room = @number_Room";
 
-                List<Room> idRoom = connectSql.Query<Room>(sql, new { number_Room }).ToList();
+                Room room = connectSql.Query<Room>(sql, new { number_Room }).FirstOrDefault();
             
             connectSql.Close();
-            return idRoom.Select(x => x.Id_Room).FirstOrDefault();
+            return room;
         }
 
         private int selectId ()

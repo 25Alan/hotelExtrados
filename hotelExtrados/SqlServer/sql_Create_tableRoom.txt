@@ -5,7 +5,7 @@ CREATE TABLE room (
 id_Room Int primary Key IDENTITY(1,1),
 number_Room smallint not null, 
 number_Beds tinyint default 0,
-price_Night decimal(4,1) not null,
+price_Night decimal(10,2) not null,
 status_Room varchar(20) default 'Disponible'
 )
 

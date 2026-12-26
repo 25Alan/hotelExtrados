@@ -14,7 +14,7 @@ namespace hotelExtrados.Views
             Console.Title = "ADMIN";
             Console.ForegroundColor = ConsoleColor.Cyan;
             Console.WriteLine("[1] - Add new room\n[2] - Change room status");
-            int opc = Convert.ToInt32(Console.ReadLine());
+            Console.ReadLine();
         }
     }
 }

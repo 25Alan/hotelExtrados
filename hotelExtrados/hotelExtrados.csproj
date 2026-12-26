@@ -110,9 +110,17 @@
     <Folder Include="Controllers\" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="SqlServer\Script_ListUser.txt" />
-    <Content Include="SqlServer\Script_Procedure_Register.txt" />
-    <Content Include="SqlServer\Script_Room.txt" />
+    <Content Include="SqlServer\sql_Alter_booking_client.txt" />
+    <Content Include="SqlServer\sql_Create_tableRoom.txt" />
+    <Content Include="SqlServer\sql_Create_tableUser.txt" />
+    <Content Include="SqlServer\sql_InsertRoom_RoomStatus.txt" />
+    <Content Include="SqlServer\sql_Procedure_NewBook.txt" />
+    <Content Include="SqlServer\sql_Procedure_NewBookDetails.txt" />
+    <Content Include="SqlServer\sql_Procedure_NewClient.txt" />
+    <Content Include="SqlServer\sql_Procedure_Register.txt" />
+    <Content Include="SqlServer\sql_Procedure_ShowListRoom.txt" />
+    <Content Include="SqlServer\sql_Procedure_ShowListStatusRoom.txt" />
+    <Content Include="SqlServer\sql_Procedure_Transation.txt" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
